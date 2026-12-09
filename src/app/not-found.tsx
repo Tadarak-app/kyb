@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <section className="wrap page-hero"><span className="eyebrow">404</span><h1>This page isn’t here.</h1><p>The link may be outdated or the page may have moved.</p><div className="hero-actions"><Link className="btn" href="/">Home</Link><Link className="btn secondary" href="/opportunities">Opportunities</Link><Link className="btn secondary" href="/contact">Contact</Link></div></section>}

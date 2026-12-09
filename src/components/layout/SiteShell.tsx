@@ -41,7 +41,7 @@ export function SiteFooter() {
       <div className="wrap">
         <div className="footer-grid">
           <div><div className="wordmark footer-wordmark">KYB<small>Business For Youth — Khairpur, Pakistan</small></div><p className="small footer-tagline">Youth-led. Opportunity-focused.</p><a className="social-link" href={organization.instagram} target="_blank" rel="noreferrer">Instagram <Instagram size={15} /><span className="sr-only"> (opens in a new tab)</span></a></div>
-          <div><h3>Explore</h3><Link href="/opportunities">Opportunities</Link><Link href="/stories">Stories</Link><Link href="/resources">Resources</Link></div>
+          <div><h3>Explore</h3><Link href="/opportunities">Opportunities</Link><Link href="/stories">Stories</Link></div>
           <div><h3>Organization</h3><Link href="/about">About KYB</Link><Link href="/about/people">People</Link><Link href="/about/affiliation">Affiliation</Link><Link href="/impact">Impact</Link></div>
           <div><h3>Participate</h3><Link href="/partners">Partners</Link><Link href="/contact">Contact</Link><a href={organization.instagram} target="_blank" rel="noreferrer">Follow KYB <ArrowUpRight size={14} /></a></div>
         </div>

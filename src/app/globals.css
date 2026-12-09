@@ -87,8 +87,8 @@ p { color: var(--muted); max-width: 68ch; }
 .card-end { margin-top: auto; padding-top: 4px; }
 .card-link { display: inline-flex; align-items: center; gap: 6px; }
 .feature-section { background: var(--white); }
-.themes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-.theme { border: 1px solid var(--border); border-radius: 14px; padding: 18px; background: white; min-height: 112px; font-weight: 700; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; transition: background .18s, transform .18s; }
+.themes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.theme { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border); border-radius: 14px; padding: 18px; background: white; min-height: 112px; font-weight: 700; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; transition: background .18s, transform .18s; }
 .theme:hover { background: var(--sage); transform: translateY(-1px); }
 .theme-arrow { margin-top: auto; color: var(--teal); }
 .steps { counter-reset: step; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -163,7 +163,7 @@ p { color: var(--muted); max-width: 68ch; }
   .hero-grid, .detail-grid { grid-template-columns: 1fr; }
   .pathway-card { min-height: 350px; }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .themes { grid-template-columns: repeat(3, 1fr); }
+  .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
   .evidence-map { grid-template-columns: repeat(3, 1fr); }
   .detail-box.sticky { position: static; }
@@ -179,8 +179,8 @@ p { color: var(--muted); max-width: 68ch; }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 12px 8px; min-height: 44px; }
   .nav-action { display: none; }
-  .grid-3, .grid-2, .steps, .split, .footer-grid, .partner-grid { grid-template-columns: 1fr; }
-  .themes { grid-template-columns: repeat(2, 1fr); }
+  .grid-3, .grid-2, .steps, .split, .footer-grid, .partner-grid, .partner-callout { grid-template-columns: 1fr; }
+  .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .directory-controls { grid-template-columns: 1fr; }
   .section-head { align-items: start; flex-direction: column; }
   .hero-actions { flex-direction: column; }

@@ -1,0 +1,14 @@
+"use client";
+
+import { useState } from "react";
+
+export function SubmissionForm() {
+  const [submitted, setSubmitted] = useState(false);
+  if (submitted) return <div className="form-success" role="status"><span className="section-label">Submission started</span><h2>Thank you for beginning the conversation.</h2><p>This prototype does not send files yet. The fields below show the information TDR will request when intake is connected to the editorial workflow.</p><button className="button button-dark" onClick={() => setSubmitted(false)}>Review the form again</button></div>;
+  return (
+    <form className="submission-form" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
+      <div className="form-grid"><label><span className="form-label">Proposed title *</span><input className="text-input" required /></label><label><span className="form-label">Format *</span><select className="text-input" required><option value="">Select a format</option><option>Essay</option><option>Review</option><option>Briefing</option><option>Dispatch</option><option>Conversation</option><option>Notebook</option></select></label><label><span className="form-label">Author name *</span><input className="text-input" required /></label><label><span className="form-label">Email *</span><input className="text-input" type="email" required /></label><label><span className="form-label">Affiliation</span><input className="text-input" /></label><label><span className="form-label">Proposed length</span><input className="text-input" placeholder="Approx. words or minutes" /></label><label className="form-span"><span className="form-label">Topic or section *</span><input className="text-input" placeholder="e.g. Culture, public life, language" required /></label><label className="form-span"><span className="form-label">Short biography *</span><textarea className="text-input" rows={4} required /></label><label className="form-span"><span className="form-label">Pitch or sample *</span><textarea className="text-input" rows={7} placeholder="Tell us what the piece will examine, and why now." required /></label><label><span className="form-label">Relevant conflicts</span><textarea className="text-input" rows={3} placeholder="Declare any relationship that may affect the work." /></label><label><span className="form-label">Accessibility requirements</span><textarea className="text-input" rows={3} placeholder="Anything we should know to make the process accessible?" /></label><label className="form-span checkbox-row"><input type="checkbox" required /><span>I confirm this is my work, and I will disclose any material use of generative AI, translation or synthetic media. *</span></label></div>
+      <button className="button button-accent" type="submit">Begin submission <span aria-hidden="true">↗</span></button><p className="small muted">TDR does not promise publication. We aim to acknowledge submissions within four weeks.</p>
+    </form>
+  );
+}

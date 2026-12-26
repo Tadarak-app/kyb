@@ -1,6 +1,14 @@
-# KYB website
+# The Divan Review (TDR)
 
-A responsive KYB organization and opportunity prototype built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and Lucide React.
+The Divan Review is an editorial publication prototype for ideas, culture and public life—read closely, argued clearly. This repository is the rebuilt successor to the previous KYB site and intentionally contains no KYB content or routes.
+
+## Stack
+
+- Next.js App Router with static export
+- TypeScript and React
+- Tailwind CSS import plus project CSS design system
+- Lucide React icons
+- No runtime database or required environment variables in Stage 1
 
 ## Local development
 
@@ -9,21 +17,26 @@ npm install
 npm run dev
 ```
 
-Run `npm run typecheck` for TypeScript validation and `npm run build` for a production build.
+Validate with:
 
-## Updating site content
+```bash
+npm run typecheck
+npm run build
+```
 
-Edit `src/data/organization.ts`, `src/data/opportunities.ts`, `src/data/people.ts`, and `src/data/stories.ts`. Keep availability, pricing, dates, eligibility, biography, and affiliation details aligned with KYB-approved source material. Opportunity profiles with incomplete details remain non-registerable. Stories are intentionally empty until approved content is supplied.
+## Public routes
 
-## Project structure
+The site includes the homepage, section hubs, archive, article templates for essays/reviews/briefings/dispatches/interviews/articles, author and topic pages, a series and issue route, podcast and newsletter routes, about/submission/membership/contact pages, governance pages, and the Stage 1 admin gate at `/admin/login/`.
 
-- `src/app/` contains the root layout, home page, shared content router, and 404 page.
-- `src/components/layout/` contains navigation and footer.
-- `src/components/sections/` contains opportunity and story search/filter interfaces.
-- `src/components/ui/` contains reusable interaction controls.
-- `src/data/` stores editable, typed KYB content.
-- `src/types/` contains shared content types.
+## Content and architecture
 
-## Deployment
+- `src/data/tdr.ts` contains the typed Stage 1 editorial preview content.
+- `src/components/layout/SiteShell.tsx` contains the masthead, navigation, search surface, sign-in modal and footer.
+- `src/components/tdr/` contains reusable editorial cards, archive filters, article tools, submission form and admin login form.
+- `architecture.md` records the visual system and technical direction.
+- `requirements.md` records the product requirements.
+- `public/sitemap.xml`, `public/robots.txt`, `public/rss.xml` and `public/manus-routes.json` support discovery.
 
-The project is configured for Vercel's Next.js build. Connect the GitHub repository to Vercel and deploy the production branch. The site has no server-side form endpoint or required environment variables.
+## Vercel handoff
+
+The canonical target used in metadata and discovery files is `https://tdr-pk.vercel.app`. Connect this GitHub repository to the existing Vercel project and deploy the `main` branch. Stage 1 does not include CMS CRUD, live authentication, newsletter delivery, payments or a submission backend; their UI states are intentionally connection-ready placeholders.

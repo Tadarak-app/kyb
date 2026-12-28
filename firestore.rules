@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isChief() { return signedIn() && request.auth.token.email == 'czarzohaib@gmail.com'; }
+    function editorDoc() { return /databases/$(database)/documents/editors/$(request.auth.token.email); }
+    function isActiveEditor() {
+      return signedIn() && exists(editorDoc()) && get(editorDoc()).data.active == true
+        && (get(editorDoc()).data.role == 'chief' || get(editorDoc()).data.role == 'editor');
+    }
+    function canEdit() { return isChief() || isActiveEditor(); }
+    function ownsUser(uid) { return signedIn() && request.auth.uid == uid; }
+
+    match /articles/{slug} {
+      allow read: if (resource.data.published == true || canEdit());
+      allow create, update, delete: if canEdit();
+    }
+
+    match /policies/{slug} {
+      allow read: if (resource.data.public == true || canEdit());
+      allow create, update, delete: if canEdit();
+    }
+
+    match /users/{uid} {
+      allow read: if isChief() || ownsUser(uid) || resource.data.publicProfile == true;
+      allow create: if isChief() || ownsUser(uid);
+      allow update: if isChief() || ownsUser(uid);
+      allow delete: if isChief() || ownsUser(uid);
+    }
+
+    match /editors/{email} {
+      allow read: if isChief() || (signedIn() && request.auth.token.email == email);
+      allow create, update, delete: if isChief();
+    }
+
+    match /{document=**} {
+      allow read: if false;
+      allow write: if false;
+    }
+  }
+}

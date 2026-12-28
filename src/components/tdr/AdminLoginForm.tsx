@@ -1,18 +1,14 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, LogIn } from "lucide-react";
+import { GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from "firebase/auth";
+import { firebaseAuth, firebaseConfigured } from "@/lib/firebase";
+import { getAccessProfile } from "@/lib/rbac";
 
 export function AdminLoginForm() {
-  const [status, setStatus] = useState("");
-  return (
-    <form className="admin-form" onSubmit={(event) => { event.preventDefault(); setStatus("Authentication is ready to connect. No public account was created."); }}>
-      <label className="form-label" htmlFor="login-email">Email or username</label>
-      <input className="text-input" id="login-email" name="email" autoComplete="username" required />
-      <label className="form-label" htmlFor="login-password">Password</label>
-      <input className="text-input" id="login-password" name="password" type="password" autoComplete="current-password" required />
-      <button className="button button-primary form-submit" type="submit">Sign in <ArrowUpRight size={16} /></button>
-      <p className="form-status" aria-live="polite">{status}</p>
-    </form>
-  );
+  const [email, setEmail] = useState(""); const [password, setPassword] = useState(""); const [status, setStatus] = useState(""); const [busy, setBusy] = useState(false);
+  useEffect(() => { const auth = firebaseAuth; if (!auth) return; return onAuthStateChanged(auth, async (user) => { if (!user) return; const access = await getAccessProfile(user); if (!access) { await signOut(auth); setStatus("This account is not an active TDR editor."); } else setStatus("You are already signed in. Open the admin panel."); }); }, []);
+  async function completeLogin(action: () => Promise<unknown>) { if (!firebaseAuth) { setStatus("Firebase is not configured yet. Add the NEXT_PUBLIC_FIREBASE_* variables in Vercel."); return; } setBusy(true); setStatus(""); try { await action(); const user = firebaseAuth.currentUser; if (!user || !(await getAccessProfile(user))) { await signOut(firebaseAuth); setStatus("Access denied. Only the Chief Editor or an active TDR editor may sign in."); } else window.location.assign("/admin/"); } catch (error) { setStatus(error instanceof Error ? error.message : "Sign-in failed."); } finally { setBusy(false); } }
+  return <div className="admin-form"><p className="small muted">Admin access only. There is no public registration or self-serve sign-up.</p><form onSubmit={(event) => { event.preventDefault(); void completeLogin(() => signInWithEmailAndPassword(firebaseAuth!, email, password)); }}><label className="form-label" htmlFor="login-email">Email</label><input className="text-input" id="login-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="username" required /><label className="form-label" htmlFor="login-password">Password</label><input className="text-input" id="login-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required /><button className="button button-primary form-submit" disabled={busy} type="submit"><LogIn size={16} /> Sign in <ArrowUpRight size={16} /></button></form><button className="button button-dark form-submit" disabled={busy} onClick={() => void completeLogin(() => signInWithPopup(firebaseAuth!, new GoogleAuthProvider()))}>Continue with Google <ArrowUpRight size={16} /></button><p className="form-status" aria-live="polite">{status}</p>{!firebaseConfigured && <p className="small muted">Static fallback is active until Firebase environment variables are supplied.</p>}</div>;
 }

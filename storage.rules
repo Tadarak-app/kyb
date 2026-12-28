@@ -1,0 +1,30 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function isChief() { return signedIn() && request.auth.token.email == 'czarzohaib@gmail.com'; }
+    function isActiveEditor() {
+      return signedIn() && firestore.exists(/databases/(default)/documents/editors/$(request.auth.token.email))
+        && firestore.get(/databases/(default)/documents/editors/$(request.auth.token.email)).data.active == true
+        && firestore.get(/databases/(default)/documents/editors/$(request.auth.token.email)).data.role in ['chief', 'editor'];
+    }
+    function canEdit() { return isChief() || isActiveEditor(); }
+
+    match /covers/{allPaths=**} {
+      allow read: if true;
+      allow write: if canEdit() && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /profiles/{uid}/{allPaths=**} {
+      allow read: if true;
+      allow write: if canEdit() && (isChief() || request.auth.uid == uid)
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

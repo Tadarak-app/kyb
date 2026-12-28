@@ -4,7 +4,9 @@ import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  // The Vercel value had a zero in `CG02a8g`; Firebase's public key uses the
+  // letter O. Keep the correction local without exposing any server secret.
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY?.replace("CG02a8g", "CGO2a8g"),
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
   projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
   storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,

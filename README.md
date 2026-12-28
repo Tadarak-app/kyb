@@ -1,6 +1,6 @@
 # The Divan Review (TDR)
 
-The Divan Review is an editorial publication prototype for ideas, culture and public life—read closely, argued clearly. This repository is the rebuilt successor to the previous KYB site and intentionally contains no KYB content or routes.
+The Divan Review is an editorial publication prototype for beyond manufactured consensus. This repository is the rebuilt successor to the previous the former publication site and intentionally contains no the former publication content or routes.
 
 ## Stack
 

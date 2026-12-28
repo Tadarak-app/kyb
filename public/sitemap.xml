@@ -1,42 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tdr-pk.vercel.app/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/latest/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/ideas/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/culture/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/society/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/world/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/interviews/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/audio/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/archive/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/about/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/submit/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/membership/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/topics/attention/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/topics/public-life/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/topics/criticism/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/topics/cities/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/topics/language/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/topics/time/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/authors/nadia-hassan/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/authors/amina-yusuf/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/authors/farah-ahmed/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/authors/bilal-raza/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/series/the-public-room/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/issues/2027-01/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/podcast/the-divan-conversation/episode-01/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/newsletters/the-divan-letter/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/essays/work-of-looking-again/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/essays/room-for-a-public/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/reviews/what-a-review-can-hold/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/dispatches/the-city-keeps-a-diary/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/interviews/how-a-question-travels/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/briefings/a-briefing-on-the-long-present/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/articles/notes-on-a-shared-table/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/editorial-team/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/independence/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/corrections/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/ai-policy/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/accessibility/</loc></url>
-  <url><loc>https://tdr-pk.vercel.app/privacy/</loc></url>
+<url><loc>https://tdr-pk.vercel.app/</loc></url><url><loc>https://tdr-pk.vercel.app/latest/</loc></url><url><loc>https://tdr-pk.vercel.app/statecraft/</loc></url><url><loc>https://tdr-pk.vercel.app/humanities/</loc></url><url><loc>https://tdr-pk.vercel.app/tech-society/</loc></url><url><loc>https://tdr-pk.vercel.app/audio/</loc></url><url><loc>https://tdr-pk.vercel.app/archive/</loc></url><url><loc>https://tdr-pk.vercel.app/about/</loc></url><url><loc>https://tdr-pk.vercel.app/editorial-policy/</loc></url><url><loc>https://tdr-pk.vercel.app/editorial-team/</loc></url><url><loc>https://tdr-pk.vercel.app/independence/</loc></url><url><loc>https://tdr-pk.vercel.app/corrections/</loc></url><url><loc>https://tdr-pk.vercel.app/charter/</loc></url><url><loc>https://tdr-pk.vercel.app/authors/zohaib-qaiser/</loc></url><url><loc>https://tdr-pk.vercel.app/articles/taxation/</loc></url><url><loc>https://tdr-pk.vercel.app/articles/the-trap-of-the-paper-degree/</loc></url>
 </urlset>

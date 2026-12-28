@@ -38,17 +38,7 @@ export function StoryCard({ article, featured = false }: { article: Article; fea
 }
 
 export function AudioCard() {
-  return (
-    <article className="audio-card">
-      <div className="audio-mark"><Play size={17} fill="currentColor" aria-hidden="true" /></div>
-      <div>
-        <div className="story-meta"><SectionLabel>The Divan Conversation</SectionLabel><span>Episode 01 · 32 min</span></div>
-        <h3><Link href="/podcast/the-divan-conversation/episode-01/">How a question travels</Link></h3>
-        <p>A conversation about translation, belonging and the craft of making an idea available to another person.</p>
-      </div>
-      <Link className="text-link" href="/podcast/the-divan-conversation/episode-01/">Listen <ArrowUpRight size={15} /></Link>
-    </article>
-  );
+  return <article className="audio-card"><div className="audio-mark"><Play size={17} fill="currentColor" aria-hidden="true" /></div><div><div className="story-meta"><SectionLabel>Audio</SectionLabel><span>Coming soon</span></div><h3><Link href="/audio/">Audio is being developed</Link></h3><p>No episodes have been published.</p></div><Link className="text-link" href="/audio/">Coming soon <ArrowUpRight size={15} /></Link></article>;
 }
 
 export function PullQuote({ children }: { children: React.ReactNode }) {

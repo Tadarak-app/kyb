@@ -516,3 +516,23 @@ p { max-width: 68ch; }
   .article-layout { display: block; padding-top: 20px; }
   a { text-decoration: none; }
 }
+
+
+/* TDR brand and governance additions */
+.brand-logo { width: 176px; height: 62px; object-fit: contain; object-position: center; mix-blend-mode: multiply; }
+.footer-brand .brand-logo { width: 150px; height: 54px; filter: brightness(0) invert(1); mix-blend-mode: screen; }
+.article-cover { display: block; width: 100%; max-height: 560px; object-fit: cover; border: 1px solid var(--rule); }
+.policy-table-wrap { padding-block: 65px 95px; overflow-x: auto; }
+.policy-table { width: 100%; border-collapse: collapse; min-width: 680px; text-align: left; }
+.policy-table th, .policy-table td { padding: 24px 22px; border: 1px solid var(--rule); vertical-align: top; }
+.policy-table thead th { background: var(--aubergine); color: var(--white); font: 700 .78rem/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.policy-table tbody th { width: 30%; color: var(--aubergine); font: 700 1.05rem/1.3 var(--sans); }
+.policy-table tbody td { color: var(--sage); font: 1.12rem/1.5 var(--serif); }
+.masthead-team { padding-block: 64px 95px; }
+.team-tier { display: grid; grid-template-columns: 190px 1fr; gap: 34px; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--rule); }
+.team-tier img, .classified-portrait { width: 190px; height: 220px; object-fit: cover; background: var(--paper-deep); }
+.classified-portrait { display: grid; place-items: center; color: var(--sage); font: 700 .8rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.team-tier h2 { margin: 10px 0; }
+.team-tier p { max-width: 66ch; color: var(--sage); font: 1.12rem/1.55 var(--serif); }
+.masthead-closing { margin-top: 28px; color: var(--sage); font: 1.15rem/1.5 var(--serif); }
+@media (max-width: 700px) { .brand-logo { width: 125px; height: 50px; } .team-tier { grid-template-columns: 1fr; } .team-tier img, .classified-portrait { width: 150px; height: 170px; } }

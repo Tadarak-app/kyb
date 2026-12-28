@@ -2,7 +2,7 @@
 
 ## Product
 
-- Rebuild the existing KYB repository as The Divan Review (TDR), with no KYB branding, routes, copy, data, mascots or placeholders remaining.
+- Rebuild the existing the former publication repository as The Divan Review (TDR), with no the former publication branding, routes, copy, data, mascots or placeholders remaining.
 - Position TDR as an independent, open-access review of ideas, culture and public life.
 - Preserve a compact primary navigation: Latest, Ideas, Culture, Society, World, Interviews, Audio, Archive and About.
 - Provide secondary discovery through sections, formats, topics, authors, series, issues, newsletters, audio and participation pages.

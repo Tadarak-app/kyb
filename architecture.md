@@ -35,7 +35,7 @@ Literary serif stack: Iowan Old Style, Palatino Linotype, Palatino, Baskerville,
 
 ### Brand essence and voice
 
-**Positioning:** Ideas, culture and public life—read closely, argued clearly.
+**Positioning:** Beyond manufactured consensus..
 
 **Personality:** serious, generous, searching.
 

@@ -4,7 +4,7 @@ export type Article = {
   slug: string;
   route: string;
   format: StoryFormat;
-  section: string;
+  section: "Statecraft" | "Humanities";
   title: string;
   dek: string;
   author: string;
@@ -16,180 +16,89 @@ export type Article = {
   featured?: boolean;
   body: string[];
   pullQuote?: string;
+  sourcePending?: boolean;
+  cover?: string;
+  coverCredit?: string;
 };
+
+export const authorBio = "Zohaib Qaiser is the Editor-in-Chief of The Divan Review and a columnist for Pakistan Today, writing on international law, governance, economics, and public policy. His work spans policy research, editorial leadership, and working papers (including research indexed via ORCID), with a focus on institutional accountability and clear argument.";
 
 export const site = {
   name: "The Divan Review",
   shortName: "TDR",
-  tagline: "Ideas, culture and public life—read closely, argued clearly.",
+  tagline: "Beyond manufactured consensus.",
   origin: "Independent editorial project · Open access",
   canonical: "https://tdr-pk.vercel.app",
-  edition: "Launch edition · 01",
-  date: "26 December 2026",
+  edition: "Editorial launch",
+  date: "28 December 2026",
 } as const;
 
 export const articles: Article[] = [
   {
-    slug: "work-of-looking-again",
-    route: "/essays/work-of-looking-again/",
-    format: "Essay",
-    section: "Ideas",
-    title: "The work of looking again",
-    dek: "Attention is not simply a private resource. It is one of the ways a public makes room for what it would rather not see.",
-    author: "Nadia Hassan",
-    authorSlug: "nadia-hassan",
-    date: "26 December 2026",
-    readTime: "9 min read",
-    topic: "Attention",
-    art: "window",
-    featured: true,
-    pullQuote: "To look again is to give the world a second chance at being more complicated.",
-    body: [
-      "There is a particular kind of tiredness that arrives before the day has properly begun. It is not the tiredness of work, exactly, but of being asked to receive too much of the world at once. Headlines, instructions, invitations and alarms compete for the same small patch of mind.",
-      "In that atmosphere, attention is often described as a scarce personal asset. We are told to protect it, optimise it, place it in neat blocks. But attention also has a civic life. What we notice together becomes a rough draft of what we are prepared to care for together.",
-      "A review publication has a modest role in this arrangement. It cannot make the world slower, and it should not pretend to stand outside its pressures. It can, however, stay with a question after the quickest answer has arrived. It can return to an image, a policy, a book or a voice and ask what the first reading left out.",
-      "Looking again is not the same as looking harder. It is a practice of changing the angle. The second look may find evidence of an ordinary life where the first saw only a statistic; a contradiction where the first saw a position; a beginning where the first saw an ending.",
-      "This is the work we hope to publish here: not certainty dressed as speed, but clarity earned through time. The Divan Review begins as a place for essays, criticism, reporting and conversation that allow a public subject to remain alive while it is being understood.",
-    ],
-  },
-  {
-    slug: "room-for-a-public",
-    route: "/essays/room-for-a-public/",
-    format: "Essay",
-    section: "Society",
-    title: "Making a room for a public",
-    dek: "Institutions become legible in the small rituals through which people learn whether they are welcome, heard and able to return.",
-    author: "Amina Yusuf",
-    authorSlug: "amina-yusuf",
-    date: "24 December 2026",
-    readTime: "7 min read",
-    topic: "Public life",
-    art: "room",
-    body: [
-      "A public is not a crowd waiting to be counted. It is a relationship built through repeated invitations: come in, take a seat, read this, tell us what we missed.",
-      "The architecture of a room makes some of those invitations before anyone speaks. Light, distance, the possibility of leaving and the presence of another person all tell us how participation might work.",
-      "Digital publications have rooms too, even when their walls are made from type, links and time. Their choices about language, access and correction tell readers whether the room is built for display or exchange.",
-    ],
-  },
-  {
-    slug: "what-a-review-can-hold",
-    route: "/reviews/what-a-review-can-hold/",
-    format: "Review",
-    section: "Culture",
-    title: "What a review can hold",
-    dek: "Criticism is not a verdict at the edge of culture. It is a form of company offered to the work and to the reader.",
-    author: "Farah Ahmed",
-    authorSlug: "farah-ahmed",
-    date: "22 December 2026",
-    readTime: "6 min read",
-    topic: "Criticism",
-    art: "paper",
-    body: [
-      "The best reviews make an object larger without making it vague. They add context, friction and a little more time for the reader to decide what the work is doing.",
-      "A review can be generous without being polite. It can be exact without pretending that taste is a laboratory. What matters is the visible route between the thing reviewed and the claims made about it.",
-      "This is why criticism belongs at the centre of a publication that takes public life seriously: it teaches us how to disagree while remaining close to the evidence of an encounter.",
-    ],
-  },
-  {
-    slug: "the-city-keeps-a-diary",
-    route: "/dispatches/the-city-keeps-a-diary/",
-    format: "Dispatch",
-    section: "World",
-    title: "The city keeps a diary",
-    dek: "A dispatch on memory, movement and the everyday archives that survive official plans.",
-    author: "Bilal Raza",
-    authorSlug: "bilal-raza",
-    date: "20 December 2026",
-    readTime: "8 min read",
-    topic: "Cities",
-    art: "river",
-    body: [
-      "Cities remember in materials that are easy to overlook: a repaired step, a hand-painted direction, a shop that keeps the old name after the street has changed.",
-      "To walk through a city is to move between official time and lived time. The map says one thing. The body, returning to the same corner years later, knows another.",
-      "A dispatch should make that knowledge shareable without flattening it. It is part report, part listening exercise: a record of what a place says when no one is asking it to perform.",
-    ],
-  },
-  {
-    slug: "how-a-question-travels",
-    route: "/interviews/how-a-question-travels/",
-    format: "Conversation",
-    section: "Interviews",
-    title: "How a question travels",
-    dek: "A conversation with Sana Malik about translation, belonging and the patient craft of making an idea available to another person.",
-    author: "The Divan Review",
-    authorSlug: "tdr-editors",
-    date: "18 December 2026",
-    readTime: "14 min read",
-    topic: "Language",
-    art: "signal",
-    body: [
-      "Questions do not stay where they are first asked. They gather context as they move between languages, generations and rooms.",
-      "For Sana Malik, translation is less a bridge between two fixed banks than a way of noticing the water: the pauses, the missing words, the places where one culture’s certainty becomes another’s question.",
-      "The conversation that follows has been edited for length and clarity. The meaning of the speaker’s words has not been altered.",
-    ],
-  },
-  {
-    slug: "a-briefing-on-the-long-present",
-    route: "/briefings/a-briefing-on-the-long-present/",
+    slug: "taxation",
+    route: "/articles/taxation/",
     format: "Briefing",
-    section: "Ideas",
-    title: "A briefing on the long present",
-    dek: "Three ways to think about decisions whose consequences will outlast the news cycle that produced them.",
-    author: "Omar Siddiqui",
-    authorSlug: "omar-siddiqui",
-    date: "15 December 2026",
-    readTime: "5 min read",
-    topic: "Time",
+    section: "Statecraft",
+    title: "Why Does the Taxman Find Some Pakistanis and Miss Others?",
+    dek: "Pakistan needs revenue, but it also needs a tax system people can understand and have reason to trust.",
+    author: "Zohaib Qaiser",
+    authorSlug: "zohaib-qaiser",
+    date: "28 December 2026",
+    readTime: "8 min read",
+    topic: "Public finance",
     art: "archive",
+    cover: "/covers/taxation-photo.jpg",
+    coverCredit: "Photo: VoxDev / Turning paper trails into revenue",
+    featured: true,
     body: [
-      "The immediate question is often the easiest part of a public decision to see. The harder work is tracing what continues after attention moves elsewhere.",
-      "This briefing offers a simple vocabulary for that work: horizon, inheritance and repair. None is a prediction. Each is a prompt to make the future visible inside the present tense.",
-      "Read it as a starting point, not a final word. Briefings should leave a reader better equipped to ask the next question.",
+      "Imagine payday. Your salary lands in your account and, for a moment, you feel the relief of having worked hard for it. Then you open your payslip and notice how much has gone to tax. For many salaried workers, the feeling is similar: the state knows exactly where to find you.",
+      "That is where Pakistan’s tax debate should begin—not with the claim that ordinary people do not want to pay, but with a fair question: why does the system seem so certain about collecting from some people while struggling to see so much other economic activity?",
+      "Pakistan does need tax revenue to fund its public expenditures. But when the taxing system relies too heavily on the people and businesses already registered instead of expanding its tax base, it will continue to feel unfair to the general public.",
+      "The informal economy is part of this problem, but it is not one single group of tax evaders. A small shopkeeper may avoid registration because the paperwork is confusing or the cost of compliance is high. A worker below the income-tax threshold simply does not owe income tax. Some larger businesses or wealthy individuals may choose not to report activity they can afford to declare.",
+      "In FY2024-25, direct taxes made up 49.3 per cent of FBR collection, while indirect taxes accounted for 50.7 per cent. A tax deducted from a salary is visible. A sales tax may be included in the price of flour, soap, or a phone, so customers may feel its effect without seeing a separate deduction.",
+      "An IMF review points to agriculture as an important example: the sector accounted for 24.6 per cent of value added in the analysis cited, while its effective tax rate was 0.3 per cent. This is an argument for applying fair rules across all sectors and ensuring those rules are implemented.",
+      "If we want small businesses to register, registration should be simple, work on a phone, and offer guidance in Urdu and provincial languages. Enforcement should be fair and based on reliable information. The FBR and provincial tax authorities also need to work together.",
+      "The question is not simply whether the state can collect more. It is whether it can make paying tax easier, apply the rules fairly, and show families what their contribution helps provide.",
     ],
+    pullQuote: "The question is not simply whether the state can collect more. It is whether it can make paying tax easier, apply the rules fairly, and show families what their contribution helps provide.",
   },
   {
-    slug: "notes-on-a-shared-table",
-    route: "/articles/notes-on-a-shared-table/",
-    format: "Notebook",
-    section: "Culture",
-    title: "Notes on a shared table",
-    dek: "A short notebook on food, conversation and the social choreography of making enough room.",
-    author: "Mariam Iqbal",
-    authorSlug: "mariam-iqbal",
-    date: "12 December 2026",
-    readTime: "4 min read",
-    topic: "Ritual",
-    art: "paper",
+    slug: "the-trap-of-the-paper-degree",
+    route: "/articles/the-trap-of-the-paper-degree/",
+    format: "Essay",
+    section: "Humanities",
+    title: "The Trap of the \"Paper Degree\": Inside Pakistan’s Broken Youth Employment Engine",
+    dek: "An article examining the distance between educational credentials and meaningful youth employment in Pakistan.",
+    author: "Zohaib Qaiser",
+    authorSlug: "zohaib-qaiser",
+    date: "28 December 2026",
+    readTime: "8 min read",
+    topic: "Education and work",
+    art: "room",
+    cover: "/covers/employment-photo.jpg",
+    coverCredit: "Photo: GIZ / Support to technical and vocational education in Pakistan",
     body: [
-      "A table is one of the oldest editorial devices: it gathers separate things and asks us to read them in relation.",
-      "The shared table is never only about what is served. It is also about who is expected, who is missing and who gets to decide when the conversation has ended.",
-      "A notebook is allowed to stop before its argument is complete. Its task is to leave a useful mark on the page for a later reader to pick up.",
+      "Pakistan’s job market presents a paradox. A World Bank analysis of 2000–17 found that each one per cent of GDP growth was associated with about 0.65 per cent growth in employment. Yet growth alone did not guarantee productive, secure work, and the latest Labour Force Survey puts unemployment at 7.1 per cent in 2024-25.",
+      "Three structural weaknesses help explain the gap between employment and opportunity: pervasive informality; an education and training system that does not reliably connect to what employers need; and slow structural transformation.",
+      "Better schooling and skills matter, but they are not a substitute for investment, growing firms, or stable demand. Training thousands for occupations with few vacancies can produce certificates without employment. Skills policy must work alongside reforms that expand productive activity.",
+      "Pakistan should strengthen foundational learning, introduce applied learning in secondary school, keep academic and vocational routes open to one another, build modular portable qualifications around demonstrated competence, and make paid workplace learning normal.",
+      "This agenda needs a demand-side partner. Export policy should reward domestic value addition and labour-absorbing supply chains. Industrial and SME policy should identify constraints such as power costs, finance, logistics, and unpredictable rules and remove them transparently.",
+      "Pakistan’s large working-age cohort is an asset only when people can turn education into productive employment. The choice is not between education and industry, or between skills and jobs. Pakistan needs both sides of the bargain: young people equipped to contribute, and firms able to offer them a future.",
     ],
-  },
-];
-
-export const topics = [
-  { name: "Attention", slug: "attention", description: "How we notice, interpret and make time for the world around us.", articleSlugs: ["work-of-looking-again", "a-briefing-on-the-long-present"] },
-  { name: "Public life", slug: "public-life", description: "Institutions, rituals and the shared spaces where a public becomes visible.", articleSlugs: ["room-for-a-public", "the-city-keeps-a-diary"] },
-  { name: "Criticism", slug: "criticism", description: "The art of staying close to a work while making an argument about it.", articleSlugs: ["what-a-review-can-hold", "notes-on-a-shared-table"] },
-  { name: "Cities", slug: "cities", description: "Urban memory, movement and the ordinary systems that shape belonging.", articleSlugs: ["the-city-keeps-a-diary", "room-for-a-public"] },
-  { name: "Language", slug: "language", description: "Translation, voice and the politics of being understood.", articleSlugs: ["how-a-question-travels", "work-of-looking-again"] },
-  { name: "Time", slug: "time", description: "What the present inherits, and what it leaves behind.", articleSlugs: ["a-briefing-on-the-long-present", "the-city-keeps-a-diary"] },
+    pullQuote: "The choice is not between education and industry, or between skills and jobs. Pakistan needs both sides of the bargain.",
+  }
 ];
 
 export const authors = [
-  { name: "Nadia Hassan", slug: "nadia-hassan", role: "Writer and editor", bio: "Nadia writes about attention, public language and the ways institutions become part of everyday life.", articleSlugs: ["work-of-looking-again"] },
-  { name: "Amina Yusuf", slug: "amina-yusuf", role: "Essayist", bio: "Amina’s work follows the relationship between public space, care and belonging.", articleSlugs: ["room-for-a-public"] },
-  { name: "Farah Ahmed", slug: "farah-ahmed", role: "Critic", bio: "Farah writes about books, film and the forms of attention criticism makes possible.", articleSlugs: ["what-a-review-can-hold"] },
-  { name: "Bilal Raza", slug: "bilal-raza", role: "Reporter", bio: "Bilal reports from cities and communities, with a focus on memory and movement.", articleSlugs: ["the-city-keeps-a-diary"] },
+  { name: "Zohaib Qaiser", slug: "zohaib-qaiser", role: "Editor-in-Chief", bio: authorBio, articleSlugs: articles.map((article) => article.slug) },
 ];
 
-export const sections = ["Ideas", "Culture", "Society", "World", "Interviews", "Reviews"];
+export const topics = [
+  { name: "Public finance", slug: "public-finance", description: "Tax, revenue, and the institutions that govern economic life.", articleSlugs: ["taxation"] },
+  { name: "Education and work", slug: "education-and-work", description: "Credentials, opportunity, and the conditions of meaningful employment.", articleSlugs: ["the-trap-of-the-paper-degree"] },
+];
 
-export function findArticle(slug: string) {
-  return articles.find((article) => article.slug === slug);
-}
+export const sections = ["Statecraft", "Humanities", "Tech & Society"];
 
-export function articlesForSection(section: string) {
-  return articles.filter((article) => article.section.toLowerCase() === section.toLowerCase() || (section === "Reviews" && article.format === "Review"));
-}
+export function findArticle(slug: string) { return articles.find((article) => article.slug === slug); }
+export function articlesForSection(section: string) { return articles.filter((article) => article.section.toLowerCase() === section.toLowerCase()); }

@@ -25,7 +25,7 @@ export function StoryCard({ article, featured = false }: { article: Article; fea
   return (
     <article className={`story-card${featured ? " story-card-featured" : ""}`}>
       <Link href={article.route} className="story-art-link" aria-label={`Read ${article.title}`}>
-        <EditorialArt variant={article.art} compact={!featured} />
+        {article.cover ? <img className="story-cover" src={article.cover} alt="" /> : <EditorialArt variant={article.art} compact={!featured} />}
       </Link>
       <div className="story-card-copy">
         <div className="story-meta"><SectionLabel>{article.section}</SectionLabel><span>{article.format}</span></div>

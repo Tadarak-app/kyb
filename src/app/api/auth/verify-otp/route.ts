@@ -16,6 +16,6 @@ export async function POST(request: Request) {
     const email = String(challenge.email).toLowerCase(); const editor = email === CHIEF_EMAIL ? { active: true, role: "chief" } : (await adminDb.doc(`editors/${email}`).get()).data();
     if (email !== CHIEF_EMAIL && editor?.active !== true) return NextResponse.json({ error: "This email is not an active TDR editor." }, { status: 403 });
     await challengeRef.delete(); const user = await adminAuth.getUserByEmail(email).catch(() => null); const uid = user?.uid ?? (await adminAuth.createUser({ email })).uid; const token = await adminAuth.createCustomToken(uid, { role: email === CHIEF_EMAIL ? "chief" : editor?.role ?? "editor" });
-    const response = NextResponse.json({ customToken: token }); response.cookies.delete("tdr_otp_challenge"); return response;
+    const response = NextResponse.json({ customToken: token }); response.cookies.delete("tdr_otp_challenge"); response.cookies.set("tdr_session", token, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", maxAge: 60 * 60 * 24 * 30, path: "/" }); return response;
   } catch { return NextResponse.json({ error: "Unable to verify the sign-in code." }, { status: 500 }); }
 }

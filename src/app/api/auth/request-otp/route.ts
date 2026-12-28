@@ -1,6 +1,5 @@
 import { createHash, randomInt, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { adminDb } from "@/lib/firebase-admin";
 
 export const runtime = "nodejs";
 const CHIEF_EMAIL = "czarzohaib@gmail.com";
@@ -9,9 +8,10 @@ export async function POST(request: Request) {
   try {
     const email = String((await request.json()).email ?? "").trim().toLowerCase();
     if (!email || !/^\S+@\S+\.\S+$/.test(email)) return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
-    if (!adminDb) return NextResponse.json({ error: "Passwordless login is not configured yet." }, { status: 503 });
-    const editor = email === CHIEF_EMAIL ? { active: true } : (await adminDb.doc(`editors/${email}`).get()).data();
+    const { adminDb } = await import("@/lib/firebase-admin");
+    const editor = email === CHIEF_EMAIL ? { active: true } : (await adminDb?.doc(`editors/${email}`).get())?.data();
     if (email !== CHIEF_EMAIL && editor?.active !== true) return NextResponse.json({ error: "This email is not an active TDR editor." }, { status: 403 });
+    if (!adminDb) return NextResponse.json({ error: "Passwordless login is not configured yet." }, { status: 503 });
     const code = String(randomInt(100000, 1000000)); const challengeId = randomUUID();
     await adminDb.doc(`loginChallenges/${challengeId}`).set({ email, codeHash: hash(code), expiresAt: new Date(Date.now() + 10 * 60 * 1000), attempts: 0, createdAt: new Date() });
     const from = process.env.RESEND_FROM_EMAIL; const apiKey = process.env.RESEND_API_KEY;
